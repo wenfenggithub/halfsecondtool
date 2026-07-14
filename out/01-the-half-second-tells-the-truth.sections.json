@@ -1,0 +1,55 @@
+{
+ "stem": "01-the-half-second-tells-the-truth",
+ "total_words": 1612,
+ "sents_per_section": 20,
+ "sections": [
+  {
+   "id": "sec-1",
+   "index": 1,
+   "label": "Chapter 1: The half-second tells the truth",
+   "sent_count": 24,
+   "word_count": 371,
+   "word_frac": 0.23014888337468983
+  },
+  {
+   "id": "sec-2",
+   "index": 2,
+   "label": "The half-second is honest about all…",
+   "sent_count": 20,
+   "word_count": 397,
+   "word_frac": 0.24627791563275434
+  },
+  {
+   "id": "sec-3",
+   "index": 3,
+   "label": "Where do those half-seconds come from",
+   "sent_count": 21,
+   "word_count": 335,
+   "word_frac": 0.20781637717121587
+  },
+  {
+   "id": "sec-4",
+   "index": 4,
+   "label": "The standard reaction to learning this…",
+   "sent_count": 25,
+   "word_count": 324,
+   "word_frac": 0.20099255583126552
+  },
+  {
+   "id": "sec-5",
+   "index": 5,
+   "label": "The half-second is the truth and…",
+   "sent_count": 5,
+   "word_count": 62,
+   "word_frac": 0.038461538461538464
+  },
+  {
+   "id": "sec-6",
+   "index": 6,
+   "label": "Further reading",
+   "sent_count": 8,
+   "word_count": 123,
+   "word_frac": 0.07630272952853598
+  }
+ ]
+}

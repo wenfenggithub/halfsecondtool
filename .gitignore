@@ -1,0 +1,21 @@
+# 音频(体积大 / 版权)
+audio/
+*.m4a
+*.m4b
+*.mp3
+*.wav
+
+# 电子书源文件(版权)
+*.epub
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 系统
+.DS_Store
+
+# 本地工具配置
+.claude/

@@ -1,0 +1,71 @@
+{
+ "stem": "11-repeat-past-the-protest",
+ "total_words": 2722,
+ "sents_per_section": 20,
+ "sections": [
+  {
+   "id": "sec-1",
+   "index": 1,
+   "label": "Chapter 11: Repeat past the protest",
+   "sent_count": 20,
+   "word_count": 250,
+   "word_frac": 0.09184423218221896
+  },
+  {
+   "id": "sec-2",
+   "index": 2,
+   "label": "You smoked an hour ago",
+   "sent_count": 23,
+   "word_count": 319,
+   "word_frac": 0.11719324026451139
+  },
+  {
+   "id": "sec-3",
+   "index": 3,
+   "label": "This is the most counter-intuitive teaching…",
+   "sent_count": 20,
+   "word_count": 398,
+   "word_frac": 0.1462160176340926
+  },
+  {
+   "id": "sec-4",
+   "index": 4,
+   "label": "By the end of the second…",
+   "sent_count": 21,
+   "word_count": 309,
+   "word_frac": 0.11351947097722263
+  },
+  {
+   "id": "sec-5",
+   "index": 5,
+   "label": "Active  availability",
+   "sent_count": 23,
+   "word_count": 360,
+   "word_frac": 0.13225569434239529
+  },
+  {
+   "id": "sec-6",
+   "index": 6,
+   "label": "A common failure pattern worth naming…",
+   "sent_count": 25,
+   "word_count": 390,
+   "word_frac": 0.14327700220426157
+  },
+  {
+   "id": "sec-7",
+   "index": 7,
+   "label": "There is one more felt-sense marker…",
+   "sent_count": 28,
+   "word_count": 535,
+   "word_frac": 0.19654665686994857
+  },
+  {
+   "id": "sec-8",
+   "index": 8,
+   "label": "Further reading",
+   "sent_count": 11,
+   "word_count": 161,
+   "word_frac": 0.059147685525349006
+  }
+ ]
+}

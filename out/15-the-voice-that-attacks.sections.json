@@ -1,0 +1,63 @@
+{
+ "stem": "15-the-voice-that-attacks",
+ "total_words": 2106,
+ "sents_per_section": 20,
+ "sections": [
+  {
+   "id": "sec-1",
+   "index": 1,
+   "label": "Chapter 15: The voice that attacks",
+   "sent_count": 20,
+   "word_count": 319,
+   "word_frac": 0.15147198480531815
+  },
+  {
+   "id": "sec-2",
+   "index": 2,
+   "label": "The third voice which surfaces hardest…",
+   "sent_count": 26,
+   "word_count": 435,
+   "word_frac": 0.20655270655270655
+  },
+  {
+   "id": "sec-3",
+   "index": 3,
+   "label": "The treatment most self-help offers for…",
+   "sent_count": 21,
+   "word_count": 318,
+   "word_frac": 0.150997150997151
+  },
+  {
+   "id": "sec-4",
+   "index": 4,
+   "label": "The scripts I have used against…",
+   "sent_count": 22,
+   "word_count": 309,
+   "word_frac": 0.1467236467236467
+  },
+  {
+   "id": "sec-5",
+   "index": 5,
+   "label": "Now because I do enough arrives…",
+   "sent_count": 21,
+   "word_count": 272,
+   "word_frac": 0.1291547958214625
+  },
+  {
+   "id": "sec-6",
+   "index": 6,
+   "label": "That voice was my mother in…",
+   "sent_count": 21,
+   "word_count": 358,
+   "word_frac": 0.16999050332383667
+  },
+  {
+   "id": "sec-7",
+   "index": 7,
+   "label": "I have been running my three…",
+   "sent_count": 7,
+   "word_count": 95,
+   "word_frac": 0.04510921177587844
+  }
+ ]
+}

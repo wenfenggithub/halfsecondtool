@@ -1,0 +1,63 @@
+{
+ "stem": "03-someone-is-always-writing",
+ "total_words": 1847,
+ "sents_per_section": 20,
+ "sections": [
+  {
+   "id": "sec-1",
+   "index": 1,
+   "label": "Chapter 3: Someone is always writing",
+   "sent_count": 20,
+   "word_count": 310,
+   "word_frac": 0.16783974011911207
+  },
+  {
+   "id": "sec-2",
+   "index": 2,
+   "label": "Repeat the message",
+   "sent_count": 26,
+   "word_count": 390,
+   "word_frac": 0.21115322144017326
+  },
+  {
+   "id": "sec-3",
+   "index": 3,
+   "label": "I am writing this in plain…",
+   "sent_count": 23,
+   "word_count": 267,
+   "word_frac": 0.1445587439090417
+  },
+  {
+   "id": "sec-4",
+   "index": 4,
+   "label": "By the time the child is…",
+   "sent_count": 24,
+   "word_count": 361,
+   "word_frac": 0.1954520844612886
+  },
+  {
+   "id": "sec-5",
+   "index": 5,
+   "label": "There is a reason this comes…",
+   "sent_count": 22,
+   "word_count": 261,
+   "word_frac": 0.1413102328099621
+  },
+  {
+   "id": "sec-6",
+   "index": 6,
+   "label": "Before the practice the assumption my…",
+   "sent_count": 5,
+   "word_count": 72,
+   "word_frac": 0.03898213318895506
+  },
+  {
+   "id": "sec-7",
+   "index": 7,
+   "label": "Further reading",
+   "sent_count": 13,
+   "word_count": 186,
+   "word_frac": 0.10070384407146725
+  }
+ ]
+}

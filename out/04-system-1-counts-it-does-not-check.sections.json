@@ -1,0 +1,71 @@
+{
+ "stem": "04-system-1-counts-it-does-not-check",
+ "total_words": 2400,
+ "sents_per_section": 20,
+ "sections": [
+  {
+   "id": "sec-1",
+   "index": 1,
+   "label": "Chapter 4: The frequency counter",
+   "sent_count": 20,
+   "word_count": 252,
+   "word_frac": 0.105
+  },
+  {
+   "id": "sec-2",
+   "index": 2,
+   "label": "The result was published in 1977…",
+   "sent_count": 20,
+   "word_count": 310,
+   "word_frac": 0.12916666666666668
+  },
+  {
+   "id": "sec-3",
+   "index": 3,
+   "label": "Daniel Kahneman in a book most…",
+   "sent_count": 24,
+   "word_count": 359,
+   "word_frac": 0.14958333333333335
+  },
+  {
+   "id": "sec-4",
+   "index": 4,
+   "label": "For most things in most ecologies…",
+   "sent_count": 21,
+   "word_count": 312,
+   "word_frac": 0.13
+  },
+  {
+   "id": "sec-5",
+   "index": 5,
+   "label": "It explains why repetition is the…",
+   "sent_count": 25,
+   "word_count": 352,
+   "word_frac": 0.14666666666666667
+  },
+  {
+   "id": "sec-6",
+   "index": 6,
+   "label": "It explains finally the smoking story…",
+   "sent_count": 23,
+   "word_count": 421,
+   "word_frac": 0.17541666666666667
+  },
+  {
+   "id": "sec-7",
+   "index": 7,
+   "label": "The shared component is real",
+   "sent_count": 15,
+   "word_count": 186,
+   "word_frac": 0.0775
+  },
+  {
+   "id": "sec-8",
+   "index": 8,
+   "label": "Further reading",
+   "sent_count": 16,
+   "word_count": 208,
+   "word_frac": 0.08666666666666667
+  }
+ ]
+}

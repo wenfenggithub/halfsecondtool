@@ -1,0 +1,55 @@
+{
+ "stem": "16-anger-conflict-intimacy",
+ "total_words": 2236,
+ "sents_per_section": 20,
+ "sections": [
+  {
+   "id": "sec-1",
+   "index": 1,
+   "label": "Chapter 16: Anger, conflict, intimacy",
+   "sent_count": 21,
+   "word_count": 357,
+   "word_frac": 0.15966010733452593
+  },
+  {
+   "id": "sec-2",
+   "index": 2,
+   "label": "The script took about two months…",
+   "sent_count": 25,
+   "word_count": 470,
+   "word_frac": 0.2101967799642218
+  },
+  {
+   "id": "sec-3",
+   "index": 3,
+   "label": "A speaker who has learned active-listening…",
+   "sent_count": 21,
+   "word_count": 380,
+   "word_frac": 0.16994633273703041
+  },
+  {
+   "id": "sec-4",
+   "index": 4,
+   "label": "These scripts are for ordinary disproportionate…",
+   "sent_count": 20,
+   "word_count": 389,
+   "word_frac": 0.17397137745974955
+  },
+  {
+   "id": "sec-5",
+   "index": 5,
+   "label": "The answer is yes the partner…",
+   "sent_count": 20,
+   "word_count": 367,
+   "word_frac": 0.1641323792486583
+  },
+  {
+   "id": "sec-6",
+   "index": 6,
+   "label": "Sometimes the half-second produces anger and…",
+   "sent_count": 21,
+   "word_count": 273,
+   "word_frac": 0.12209302325581395
+  }
+ ]
+}

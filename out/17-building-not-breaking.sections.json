@@ -1,0 +1,63 @@
+{
+ "stem": "17-building-not-breaking",
+ "total_words": 1902,
+ "sents_per_section": 20,
+ "sections": [
+  {
+   "id": "sec-1",
+   "index": 1,
+   "label": "Chapter 17: Building, not breaking",
+   "sent_count": 20,
+   "word_count": 334,
+   "word_frac": 0.17560462670872765
+  },
+  {
+   "id": "sec-2",
+   "index": 2,
+   "label": "The architecture for building has three…",
+   "sent_count": 24,
+   "word_count": 290,
+   "word_frac": 0.15247108307045215
+  },
+  {
+   "id": "sec-3",
+   "index": 3,
+   "label": "Anchors are not abstract",
+   "sent_count": 20,
+   "word_count": 366,
+   "word_frac": 0.19242902208201892
+  },
+  {
+   "id": "sec-4",
+   "index": 4,
+   "label": "I do not begin by reading…",
+   "sent_count": 26,
+   "word_count": 412,
+   "word_frac": 0.21661409043112514
+  },
+  {
+   "id": "sec-5",
+   "index": 5,
+   "label": "A second example briefer a speaker…",
+   "sent_count": 23,
+   "word_count": 276,
+   "word_frac": 0.14511041009463724
+  },
+  {
+   "id": "sec-6",
+   "index": 6,
+   "label": "The building work is harder than…",
+   "sent_count": 5,
+   "word_count": 67,
+   "word_frac": 0.035226077812828605
+  },
+  {
+   "id": "sec-7",
+   "index": 7,
+   "label": "Further reading",
+   "sent_count": 11,
+   "word_count": 157,
+   "word_frac": 0.0825446898002103
+  }
+ ]
+}

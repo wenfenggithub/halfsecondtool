@@ -1,0 +1,127 @@
+{
+ "stem": "23-further-reading",
+ "total_words": 1166,
+ "sents_per_section": 20,
+ "sections": [
+  {
+   "id": "sec-1",
+   "index": 1,
+   "label": "Further Reading",
+   "sent_count": 4,
+   "word_count": 42,
+   "word_frac": 0.036020583190394515
+  },
+  {
+   "id": "sec-2",
+   "index": 2,
+   "label": "On the half-second and how it gets made (Ch 1, Ch 2, Ch 12, Ch 13)",
+   "sent_count": 9,
+   "word_count": 133,
+   "word_frac": 0.11406518010291596
+  },
+  {
+   "id": "sec-3",
+   "index": 3,
+   "label": "On why willpower is the wrong tool (Ch 2)",
+   "sent_count": 5,
+   "word_count": 52,
+   "word_frac": 0.044596912521440824
+  },
+  {
+   "id": "sec-4",
+   "index": 4,
+   "label": "On the frequency counter (Ch 4)",
+   "sent_count": 12,
+   "word_count": 124,
+   "word_frac": 0.10634648370497427
+  },
+  {
+   "id": "sec-5",
+   "index": 5,
+   "label": "On identity-based change (Ch 5)",
+   "sent_count": 7,
+   "word_count": 83,
+   "word_frac": 0.0711835334476844
+  },
+  {
+   "id": "sec-6",
+   "index": 6,
+   "label": "On the ARISE form (Ch 6, Ch 7)",
+   "sent_count": 4,
+   "word_count": 65,
+   "word_frac": 0.05574614065180103
+  },
+  {
+   "id": "sec-7",
+   "index": 7,
+   "label": "On affirmations and their failure mode (Ch 8)",
+   "sent_count": 8,
+   "word_count": 97,
+   "word_frac": 0.08319039451114923
+  },
+  {
+   "id": "sec-8",
+   "index": 8,
+   "label": "On voice, language, and self-distancing (Ch 9, Ch 15)",
+   "sent_count": 7,
+   "word_count": 82,
+   "word_frac": 0.07032590051457976
+  },
+  {
+   "id": "sec-9",
+   "index": 9,
+   "label": "On emotion and memory consolidation (Ch 10)",
+   "sent_count": 3,
+   "word_count": 34,
+   "word_frac": 0.029159519725557463
+  },
+  {
+   "id": "sec-10",
+   "index": 10,
+   "label": "On declarative versus procedural memory (Ch 18)",
+   "sent_count": 4,
+   "word_count": 55,
+   "word_frac": 0.04716981132075472
+  },
+  {
+   "id": "sec-11",
+   "index": 11,
+   "label": "On the inner critic (Ch 15)",
+   "sent_count": 4,
+   "word_count": 52,
+   "word_frac": 0.044596912521440824
+  },
+  {
+   "id": "sec-12",
+   "index": 12,
+   "label": "On marriage and conflict (Ch 16)",
+   "sent_count": 4,
+   "word_count": 37,
+   "word_frac": 0.03173241852487135
+  },
+  {
+   "id": "sec-13",
+   "index": 13,
+   "label": "On mass-media repetition at scale (Ch 3)",
+   "sent_count": 4,
+   "word_count": 103,
+   "word_frac": 0.08833619210977701
+  },
+  {
+   "id": "sec-14",
+   "index": 14,
+   "label": "Books the book argues with",
+   "sent_count": 10,
+   "word_count": 82,
+   "word_frac": 0.07032590051457976
+  },
+  {
+   "id": "sec-15",
+   "index": 15,
+   "label": "A note on what is missing",
+   "sent_count": 8,
+   "word_count": 125,
+   "word_frac": 0.1072041166380789
+  }
+ ]
+}

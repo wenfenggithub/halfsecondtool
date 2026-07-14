@@ -1,0 +1,55 @@
+{
+ "stem": "10-how-emotion-installs-faster-than-logic",
+ "total_words": 1844,
+ "sents_per_section": 20,
+ "sections": [
+  {
+   "id": "sec-1",
+   "index": 1,
+   "label": "Chapter 10: How emotion installs faster than logic",
+   "sent_count": 22,
+   "word_count": 268,
+   "word_frac": 0.14533622559652928
+  },
+  {
+   "id": "sec-2",
+   "index": 2,
+   "label": "The encoding mechanism the next paragraphs…",
+   "sent_count": 21,
+   "word_count": 278,
+   "word_frac": 0.15075921908893708
+  },
+  {
+   "id": "sec-3",
+   "index": 3,
+   "label": "The same mechanism applies to scripts",
+   "sent_count": 21,
+   "word_count": 423,
+   "word_frac": 0.22939262472885033
+  },
+  {
+   "id": "sec-4",
+   "index": 4,
+   "label": "This is the failure mode of…",
+   "sent_count": 21,
+   "word_count": 377,
+   "word_frac": 0.2044468546637744
+  },
+  {
+   "id": "sec-5",
+   "index": 5,
+   "label": "This is why the reason brief…",
+   "sent_count": 21,
+   "word_count": 368,
+   "word_frac": 0.19956616052060738
+  },
+  {
+   "id": "sec-6",
+   "index": 6,
+   "label": "Form-B emotional declarations are another option…",
+   "sent_count": 7,
+   "word_count": 130,
+   "word_frac": 0.07049891540130152
+  }
+ ]
+}

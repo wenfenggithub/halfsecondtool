@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英文章节 · 音标 + 中文 翻译工具</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --panel: #ffffff;
+    --ink: #1c1b19;
+    --muted: #6b6862;
+    --line: #e3e0d8;
+    --accent: #0a7d63;
+    --ipa: #b45309;
+    --zh: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 15px; line-height: 1.5;
+  }
+  header {
+    background: var(--panel); border-bottom: 1px solid var(--line);
+    padding: 14px 20px; position: sticky; top: 0; z-index: 10;
+  }
+  header h1 { margin: 0; font-size: 18px; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 18px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.grow { flex: 1 1 220px; }
+  label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  input, select, textarea, button {
+    font-family: inherit; font-size: 14px; padding: 8px 10px;
+    border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink);
+  }
+  textarea { width: 100%; min-height: 160px; resize: vertical; line-height: 1.4; }
+  button {
+    cursor: pointer; background: var(--accent); color: #fff; border-color: var(--accent);
+    font-weight: 600; padding: 9px 18px;
+  }
+  button.secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .status { font-size: 13px; color: var(--muted); min-height: 20px; }
+  .bar { height: 6px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+
+  /* ---- rendered output ---- */
+  #output { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 26px 30px; }
+  #output:empty { display: none; }
+  .doc-h1 { font-size: 26px; margin: 6px 0 20px; }
+  .doc-h2 { font-size: 21px; margin: 26px 0 12px; }
+  .doc-h3 { font-size: 18px; margin: 22px 0 10px; }
+  .blk { margin: 0 0 20px; }
+  .blk.list { padding-left: 6px; }
+  .bullet { color: var(--muted); margin-right: 6px; }
+  .quote { border-left: 3px solid var(--accent); padding-left: 14px; color: #333; }
+  .enline { line-height: 2.9; }
+  ruby { ruby-align: center; margin: 0 1px; }
+  rt {
+    font-size: .68em; color: var(--ipa); font-weight: 500;
+    font-family: "Gentium Plus", "Charis SIL", "Times New Roman", serif;
+    letter-spacing: .2px; padding-bottom: 3px;
+  }
+  .zh { color: var(--zh); font-size: .95em; margin-top: 2px; line-height: 1.6; }
+  .en-word { }
+</style>
+</head>
+<body>
+<header>
+  <h1>英文章节 · 音标 + 中文 翻译工具</h1>
+  <p>输入英文 Markdown → 每词上方标 IPA 音标,英文句下附整句中文翻译 → 可导出独立 HTML</p>
+</header>
+
+<div class="wrap">
+
+  <!-- 配置区 -->
+  <div class="panel">
+    <div class="row">
+      <div class="field">
+        <label>模型服务商</label>
+        <select id="provider"></select>
+      </div>
+      <div class="field grow">
+        <label>模型名称</label>
+        <input id="model" placeholder="如 claude-sonnet-4-6">
+      </div>
+      <div class="field grow">
+        <label>API Key</label>
+        <input id="apiKey" type="password" placeholder="粘贴你的 API Key(仅存于本机浏览器)">
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px;">
+      <div class="field grow">
+        <label>Base URL(可改为代理地址以绕过 CORS)</label>
+        <input id="baseUrl" placeholder="https://...">
+      </div>
+      <div class="field">
+        <label>音标风格</label>
+        <select id="accent">
+          <option value="british">英式 IPA(如 /ɑː/ /ɒ/)</option>
+          <option value="american">美式 IPA(如 /ɑːr/ /ɔː/)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>每批段落数</label>
+        <input id="batchSize" type="number" min="1" max="10" value="3" style="width:80px;">
+      </div>
+    </div>
+    <div class="hint">Key 只保存在你本机浏览器的 localStorage,不会上传到任何第三方。若浏览器直连报 CORS 错误,可在 Base URL 填入你自己的代理。</div>
+  </div>
+
+  <!-- 输入区 -->
+  <div class="panel">
+    <div class="row" style="justify-content:space-between;">
+      <div class="field">
+        <label>上传 .md 文件</label>
+        <input id="file" type="file" accept=".md,.markdown,.txt">
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <label>或直接粘贴英文 Markdown 内容</label>
+      <textarea id="input" placeholder="# Chapter 1&#10;&#10;Most of what we actually do is decided in the half-second..."></textarea>
+    </div>
+    <div class="row" style="margin-top:12px; align-items:center;">
+      <button id="run">开始翻译</button>
+      <button id="stop" class="secondary" disabled>停止</button>
+      <button id="download" class="secondary" disabled>导出 HTML</button>
+      <div style="flex:1;"></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+
+  <!-- 输出区 -->
+  <div id="output"></div>
+
+</div>
+
+<script>
+// ---------------- provider presets ----------------
+const PROVIDERS = {
+  claude: {
+    label: "Claude (Anthropic)",
+    baseUrl: "https://api.anthropic.com/v1/messages",
+    model: "claude-sonnet-4-6",
+  },
+  openai: {
+    label: "OpenAI",
+    baseUrl: "https://api.openai.com/v1/chat/completions",
+    model: "gpt-4o",
+  },
+  deepseek: {
+    label: "DeepSeek",
+    baseUrl: "https://api.deepseek.com/chat/completions",
+    model: "deepseek-chat",
+  },
+};
+
+const $ = id => document.getElementById(id);
+const providerSel = $("provider");
+Object.entries(PROVIDERS).forEach(([k, v]) => {
+  const o = document.createElement("option"); o.value = k; o.textContent = v.label; providerSel.appendChild(o);
+});
+
+// restore saved settings
+const store = {
+  get: k => localStorage.getItem("tr_" + k) || "",
+  set: (k, v) => localStorage.setItem("tr_" + k, v),
+};
+function applyProviderDefaults(keepKey) {
+  const p = PROVIDERS[providerSel.value];
+  $("baseUrl").value = store.get(providerSel.value + "_baseUrl") || p.baseUrl;
+  $("model").value = store.get(providerSel.value + "_model") || p.model;
+  $("apiKey").value = store.get(providerSel.value + "_key");
+}
+providerSel.value = store.get("provider") || "claude";
+applyProviderDefaults();
+$("accent").value = store.get("accent") || "british";
+
+providerSel.onchange = () => { store.set("provider", providerSel.value); applyProviderDefaults(); };
+$("model").onchange = () => store.set(providerSel.value + "_model", $("model").value);
+$("baseUrl").onchange = () => store.set(providerSel.value + "_baseUrl", $("baseUrl").value);
+$("apiKey").onchange = () => store.set(providerSel.value + "_key", $("apiKey").value);
+$("accent").onchange = () => store.set("accent", $("accent").value);
+
+// ---------------- file upload ----------------
+$("file").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { $("input").value = r.result; };
+  r.readAsText(f);
+};
+
+// ---------------- markdown block parsing ----------------
+// Split into logical blocks; classify heading / list / quote / paragraph.
+function parseBlocks(md) {
+  const lines = md.replace(/\r\n/g, "\n").split("\n");
+  const blocks = [];
+  let para = [];
+  const flushPara = () => {
+    if (para.length) { blocks.push({ type: "p", text: para.join(" ").trim() }); para = []; }
+  };
+  for (let raw of lines) {
+    const line = raw.trim();
+    if (!line) { flushPara(); continue; }
+    let m;
+    if ((m = line.match(/^(#{1,6})\s+(.*)$/))) {
+      flushPara();
+      blocks.push({ type: "h", level: m[1].length, text: cleanInline(m[2]) });
+    } else if ((m = line.match(/^>\s?(.*)$/))) {
+      flushPara();
+      blocks.push({ type: "quote", text: cleanInline(m[1]) });
+    } else if ((m = line.match(/^[-*+]\s+(.*)$/))) {
+      flushPara();
+      blocks.push({ type: "li", text: cleanInline(m[1]) });
+    } else {
+      para.push(cleanInline(line));
+    }
+  }
+  flushPara();
+  return blocks.filter(b => b.text);
+}
+// strip markdown emphasis / links so words annotate cleanly
+function cleanInline(s) {
+  return s
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/\*(.*?)\*/g, "$1")
+    .replace(/__(.*?)__/g, "$1")
+    .replace(/_(.*?)_/g, "$1")
+    .replace(/`(.*?)`/g, "$1")
+    .replace(/\[(.*?)\]\(.*?\)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// ---------------- prompt ----------------
+function buildPrompt(blocks, accent) {
+  const accentDesc = accent === "american"
+    ? "美式发音的国际音标(IPA),使用美式音标符号(例如 car → /kɑːr/,water → /ˈwɑːtɚ/)"
+    : "国际音标(IPA),采用英式音标符号体系标注(例如 car → /kɑː/,water → /ˈwɔːtə/),读音以美式发音为准";
+  const payload = blocks.map((b, i) => ({ id: i, text: b.text }));
+  return `你是一个专业的英汉双语标注助手。下面给你若干英文文本块(JSON 数组,每项有 id 和 text)。
+
+对每个文本块,请:
+1. 按句子拆分 text。
+2. 对每个句子,把它拆成 token(单词与标点)。对每个"单词" token,标注它的${accentDesc}。标点、数字等非单词 token 的 ipa 留空字符串 ""。
+3. 给出整句自然、通顺的简体中文翻译。
+
+严格只输出 JSON,不要任何解释或 markdown 代码块。格式如下:
+{
+  "blocks": [
+    {
+      "id": 0,
+      "sentences": [
+        {
+          "en": "原始英文句子",
+          "tokens": [
+            {"t": "Water", "ipa": "ˈwɔːtə"},
+            {"t": "is", "ipa": "ɪz"},
+            {"t": "cold", "ipa": "kəʊld"},
+            {"t": ".", "ipa": ""}
+          ],
+          "zh": "水是凉的。"
+        }
+      ]
+    }
+  ]
+}
+
+注意:
+- tokens 里的 t 拼接起来(单词之间加空格、标点紧跟前词)应能还原原句,顺序不能乱。
+- ipa 不要带斜杠 /,只写音标符号本身。
+- 保持 id 与输入对应。
+
+输入:
+${JSON.stringify(payload)}`;
+}
+
+// ---------------- API calls ----------------
+async function callLLM(prompt, signal) {
+  const provider = providerSel.value;
+  const url = $("baseUrl").value.trim();
+  const model = $("model").value.trim();
+  const key = $("apiKey").value.trim();
+  if (!key) throw new Error("请先填写 API Key");
+  if (!model) throw new Error("请先填写模型名称");
+
+  let headers, body;
+  if (provider === "claude") {
+    headers = {
+      "content-type": "application/json",
+      "x-api-key": key,
+      "anthropic-version": "2023-06-01",
+      "anthropic-dangerous-direct-browser-access": "true",
+    };
+    body = {
+      model,
+      max_tokens: 8000,
+      messages: [{ role: "user", content: prompt }],
+    };
+  } else {
+    headers = { "content-type": "application/json", "authorization": "Bearer " + key };
+    body = {
+      model,
+      messages: [{ role: "user", content: prompt }],
+      temperature: 0.2,
+      response_format: { type: "json_object" },
+    };
+  }
+
+  const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal });
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error(`HTTP ${res.status}: ${txt.slice(0, 300)}`);
+  }
+  const data = await res.json();
+  let content;
+  if (provider === "claude") content = data.content?.map(c => c.text).join("") ?? "";
+  else content = data.choices?.[0]?.message?.content ?? "";
+  return extractJSON(content);
+}
+
+function extractJSON(text) {
+  let t = text.trim();
+  // strip code fences if present
+  t = t.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+  // grab outermost {...}
+  const s = t.indexOf("{"), e = t.lastIndexOf("}");
+  if (s >= 0 && e > s) t = t.slice(s, e + 1);
+  return JSON.parse(t);
+}
+
+// ---------------- rendering ----------------
+function isPunct(tok) {
+  return (!tok.ipa || !tok.ipa.trim()) && /^[^A-Za-z0-9]+$/.test(tok.t);
+}
+function renderSentence(sent) {
+  const en = document.createElement("div");
+  en.className = "enline";
+  let first = true;
+  for (const tok of (sent.tokens || [])) {
+    const punct = isPunct(tok);
+    if (!first && !punct) en.appendChild(document.createTextNode(" "));
+    if (punct) {
+      en.appendChild(document.createTextNode(tok.t));
+    } else {
+      const ruby = document.createElement("ruby");
+      ruby.className = "en-word";
+      ruby.appendChild(document.createTextNode(tok.t));
+      const rt = document.createElement("rt");
+      rt.textContent = tok.ipa ? "/" + tok.ipa + "/" : "";
+      ruby.appendChild(rt);
+      en.appendChild(ruby);
+    }
+    first = false;
+  }
+  const zh = document.createElement("div");
+  zh.className = "zh";
+  zh.textContent = sent.zh || "";
+  const frag = document.createDocumentFragment();
+  frag.appendChild(en); frag.appendChild(zh);
+  return frag;
+}
+function renderBlock(blockMeta, sentences) {
+  const el = document.createElement("div");
+  if (blockMeta.type === "h") {
+    el.className = "blk doc-h" + Math.min(blockMeta.level, 3);
+  } else if (blockMeta.type === "quote") {
+    el.className = "blk quote";
+  } else if (blockMeta.type === "li") {
+    el.className = "blk list";
+    const b = document.createElement("span"); b.className = "bullet"; b.textContent = "•";
+    el.appendChild(b);
+  } else {
+    el.className = "blk";
+  }
+  for (const s of sentences) el.appendChild(renderSentence(s));
+  return el;
+}
+
+// ---------------- orchestration ----------------
+let abortCtrl = null;
+
+$("run").onclick = async () => {
+  const md = $("input").value.trim();
+  if (!md) { setStatus("请先输入或上传英文内容"); return; }
+  const blocks = parseBlocks(md);
+  if (!blocks.length) { setStatus("没有解析到可翻译的内容"); return; }
+
+  const out = $("output"); out.innerHTML = "";
+  toggle(true);
+  abortCtrl = new AbortController();
+  const batchSize = Math.max(1, parseInt($("batchSize").value) || 3);
+  const accent = $("accent").value;
+
+  // slot placeholder elements to keep document order
+  const slots = blocks.map(b => { const d = renderBlock(b, []); out.appendChild(d); return d; });
+
+  let done = 0;
+  try {
+    for (let i = 0; i < blocks.length; i += batchSize) {
+      if (abortCtrl.signal.aborted) break;
+      const batch = blocks.slice(i, i + batchSize);
+      const idxs = batch.map((_, k) => i + k);
+      setStatus(`翻译中… ${done}/${blocks.length} 段`);
+      const prompt = buildPrompt(batch, accent);
+
+      let result;
+      try {
+        result = await callLLM(prompt, abortCtrl.signal);
+      } catch (err) {
+        if (abortCtrl.signal.aborted) break;
+        // mark failed slots
+        idxs.forEach((gi, k) => {
+          const s = slots[gi];
+          s.appendChild(errNote("⚠ 本段翻译失败:" + err.message));
+        });
+        done += batch.length; setProgress(done / blocks.length);
+        continue;
+      }
+
+      const byId = {};
+      (result.blocks || []).forEach(rb => { byId[rb.id] = rb.sentences || []; });
+
+      batch.forEach((bMeta, k) => {
+        const localId = idxs[k];
+        // model echoes id as local (0..batch-1) because we re-index per batch
+        const sentences = byId[k] || byId[localId] || [];
+        const fresh = renderBlock(bMeta, sentences.length ? sentences
+          : [{ en: bMeta.text, tokens: bMeta.text.split(/(\s+)/).filter(x=>x.trim()).map(w=>({t:w,ipa:""})), zh: "(未返回翻译)" }]);
+        slots[localId].replaceWith(fresh);
+        slots[localId] = fresh;
+      });
+
+      done += batch.length; setProgress(done / blocks.length);
+    }
+    setStatus(abortCtrl.signal.aborted ? `已停止(完成 ${done}/${blocks.length} 段)` : `完成 ✓ 共 ${blocks.length} 段`);
+    $("download").disabled = false;
+  } finally {
+    toggle(false);
+  }
+};
+
+$("stop").onclick = () => { if (abortCtrl) abortCtrl.abort(); };
+
+function errNote(msg) {
+  const d = document.createElement("div");
+  d.style.color = "#b91c1c"; d.style.fontSize = "13px"; d.textContent = msg; return d;
+}
+function setStatus(s) { $("status").textContent = s; }
+function setProgress(f) { $("prog").style.width = Math.round(f * 100) + "%"; }
+function toggle(running) {
+  $("run").disabled = running; $("stop").disabled = !running;
+  if (running) { setProgress(0); $("download").disabled = true; }
+}
+
+// ---------------- export ----------------
+$("download").onclick = () => {
+  const css = document.querySelector("style").textContent;
+  const title = "翻译结果 · The Half Second";
+  const html = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${title}</title><style>${css}
+body{padding:24px;} #output{max-width:900px;margin:0 auto;}</style></head>
+<body><div id="output">${$("output").innerHTML}</div></body></html>`;
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "translated.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>

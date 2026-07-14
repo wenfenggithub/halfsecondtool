@@ -1,0 +1,831 @@
+{
+ "stem": "22-cards",
+ "total_words": 11525,
+ "sents_per_section": 20,
+ "sections": [
+  {
+   "id": "sec-1",
+   "index": 1,
+   "label": "Further reading — interconnected cards",
+   "sent_count": 17,
+   "word_count": 142,
+   "word_frac": 0.012321041214750542
+  },
+  {
+   "id": "sec-2",
+   "index": 2,
+   "label": "Part 1 — Mechanism (cognitive science)",
+   "sent_count": 1,
+   "word_count": 5,
+   "word_frac": 0.0004338394793926247
+  },
+  {
+   "id": "sec-3",
+   "index": 3,
+   "label": "Illusory truth effect",
+   "sent_count": 10,
+   "word_count": 106,
+   "word_frac": 0.009197396963123645
+  },
+  {
+   "id": "sec-4",
+   "index": 4,
+   "label": "Knowledge does not protect",
+   "sent_count": 10,
+   "word_count": 126,
+   "word_frac": 0.010932754880694144
+  },
+  {
+   "id": "sec-5",
+   "index": 5,
+   "label": "Illusory truth: extension to fake news",
+   "sent_count": 7,
+   "word_count": 96,
+   "word_frac": 0.008329718004338394
+  },
+  {
+   "id": "sec-6",
+   "index": 6,
+   "label": "Illusory truth: accuracy prompt as boundary",
+   "sent_count": 7,
+   "word_count": 106,
+   "word_frac": 0.009197396963123645
+  },
+  {
+   "id": "sec-7",
+   "index": 7,
+   "label": "Mere exposure",
+   "sent_count": 12,
+   "word_count": 145,
+   "word_frac": 0.012581344902386117
+  },
+  {
+   "id": "sec-8",
+   "index": 8,
+   "label": "Subliminal exposure stronger than supraliminal",
+   "sent_count": 7,
+   "word_count": 90,
+   "word_frac": 0.0078091106290672455
+  },
+  {
+   "id": "sec-9",
+   "index": 9,
+   "label": "Introspection illusion",
+   "sent_count": 14,
+   "word_count": 128,
+   "word_frac": 0.011106290672451193
+  },
+  {
+   "id": "sec-10",
+   "index": 10,
+   "label": "Dual-process: System 1 and System 2",
+   "sent_count": 7,
+   "word_count": 112,
+   "word_frac": 0.009718004338394794
+  },
+  {
+   "id": "sec-11",
+   "index": 11,
+   "label": "Critique of the strict dual-process model",
+   "sent_count": 9,
+   "word_count": 147,
+   "word_frac": 0.012754880694143166
+  },
+  {
+   "id": "sec-12",
+   "index": 12,
+   "label": "Working memory limits",
+   "sent_count": 19,
+   "word_count": 137,
+   "word_frac": 0.011887201735357917
+  },
+  {
+   "id": "sec-13",
+   "index": 13,
+   "label": "Stop-signal task SSRTs",
+   "sent_count": 7,
+   "word_count": 124,
+   "word_frac": 0.010759219088937092
+  },
+  {
+   "id": "sec-14",
+   "index": 14,
+   "label": "Libet 1983 and the Schurger reinterpretation",
+   "sent_count": 16,
+   "word_count": 173,
+   "word_frac": 0.015010845986984815
+  },
+  {
+   "id": "sec-15",
+   "index": 15,
+   "label": "Fluency and judgments of truth",
+   "sent_count": 8,
+   "word_count": 119,
+   "word_frac": 0.010325379609544468
+  },
+  {
+   "id": "sec-16",
+   "index": 16,
+   "label": "Ironic process theory",
+   "sent_count": 8,
+   "word_count": 119,
+   "word_frac": 0.010325379609544468
+  },
+  {
+   "id": "sec-17",
+   "index": 17,
+   "label": "Extinction is not erasure",
+   "sent_count": 8,
+   "word_count": 137,
+   "word_frac": 0.011887201735357917
+  },
+  {
+   "id": "sec-18",
+   "index": 18,
+   "label": "Self-referential processing",
+   "sent_count": 7,
+   "word_count": 112,
+   "word_frac": 0.009718004338394794
+  },
+  {
+   "id": "sec-19",
+   "index": 19,
+   "label": "Part 2 — Behavior change (habits, practice, memory)",
+   "sent_count": 1,
+   "word_count": 7,
+   "word_frac": 0.0006073752711496746
+  },
+  {
+   "id": "sec-20",
+   "index": 20,
+   "label": "Implementation intentions",
+   "sent_count": 7,
+   "word_count": 97,
+   "word_frac": 0.00841648590021692
+  },
+  {
+   "id": "sec-21",
+   "index": 21,
+   "label": "Implementation intentions meta-analysis",
+   "sent_count": 9,
+   "word_count": 112,
+   "word_frac": 0.009718004338394794
+  },
+  {
+   "id": "sec-22",
+   "index": 22,
+   "label": "Habit formation timeline (Lally 2010)",
+   "sent_count": 12,
+   "word_count": 156,
+   "word_frac": 0.013535791757049892
+  },
+  {
+   "id": "sec-23",
+   "index": 23,
+   "label": "43% of behavior is repeated in context",
+   "sent_count": 7,
+   "word_count": 129,
+   "word_frac": 0.011193058568329717
+  },
+  {
+   "id": "sec-24",
+   "index": 24,
+   "label": "Habit and goal interface",
+   "sent_count": 10,
+   "word_count": 119,
+   "word_frac": 0.010325379609544468
+  },
+  {
+   "id": "sec-25",
+   "index": 25,
+   "label": "Environmental design and friction",
+   "sent_count": 8,
+   "word_count": 120,
+   "word_frac": 0.010412147505422993
+  },
+  {
+   "id": "sec-26",
+   "index": 26,
+   "label": "Memory systems split",
+   "sent_count": 8,
+   "word_count": 125,
+   "word_frac": 0.010845986984815618
+  },
+  {
+   "id": "sec-27",
+   "index": 27,
+   "label": "Skill automatization (ACT-R)",
+   "sent_count": 7,
+   "word_count": 104,
+   "word_frac": 0.009023861171366594
+  },
+  {
+   "id": "sec-28",
+   "index": 28,
+   "label": "Instance theory of automatization",
+   "sent_count": 10,
+   "word_count": 106,
+   "word_frac": 0.009197396963123645
+  },
+  {
+   "id": "sec-29",
+   "index": 29,
+   "label": "Automaticity of being",
+   "sent_count": 6,
+   "word_count": 106,
+   "word_frac": 0.009197396963123645
+  },
+  {
+   "id": "sec-30",
+   "index": 30,
+   "label": "Smoker identity research",
+   "sent_count": 7,
+   "word_count": 168,
+   "word_frac": 0.01457700650759219
+  },
+  {
+   "id": "sec-31",
+   "index": 31,
+   "label": "Identity-based motivation",
+   "sent_count": 11,
+   "word_count": 111,
+   "word_frac": 0.00963123644251627
+  },
+  {
+   "id": "sec-32",
+   "index": 32,
+   "label": "Deliberate practice",
+   "sent_count": 11,
+   "word_count": 147,
+   "word_frac": 0.012754880694143166
+  },
+  {
+   "id": "sec-33",
+   "index": 33,
+   "label": "Knowing-doing gap",
+   "sent_count": 12,
+   "word_count": 130,
+   "word_frac": 0.011279826464208243
+  },
+  {
+   "id": "sec-34",
+   "index": 34,
+   "label": "Active availability",
+   "sent_count": 7,
+   "word_count": 87,
+   "word_frac": 0.00754880694143167
+  },
+  {
+   "id": "sec-35",
+   "index": 35,
+   "label": "Irritation as installation marker",
+   "sent_count": 7,
+   "word_count": 102,
+   "word_frac": 0.008850325379609544
+  },
+  {
+   "id": "sec-36",
+   "index": 36,
+   "label": "Part 3 — Persuasion and cultural installation",
+   "sent_count": 1,
+   "word_count": 6,
+   "word_frac": 0.0005206073752711496
+  },
+  {
+   "id": "sec-37",
+   "index": 37,
+   "label": "Marlboro 1955",
+   "sent_count": 8,
+   "word_count": 119,
+   "word_frac": 0.010325379609544468
+  },
+  {
+   "id": "sec-38",
+   "index": 38,
+   "label": "Bernays and engineered consent",
+   "sent_count": 18,
+   "word_count": 133,
+   "word_frac": 0.011540130151843818
+  },
+  {
+   "id": "sec-39",
+   "index": 39,
+   "label": "Repetition in propaganda",
+   "sent_count": 7,
+   "word_count": 120,
+   "word_frac": 0.010412147505422993
+  },
+  {
+   "id": "sec-40",
+   "index": 40,
+   "label": "Cultivation theory",
+   "sent_count": 7,
+   "word_count": 117,
+   "word_frac": 0.010151843817787418
+  },
+  {
+   "id": "sec-41",
+   "index": 41,
+   "label": "Mueller and Dweck praise study",
+   "sent_count": 11,
+   "word_count": 135,
+   "word_frac": 0.011713665943600867
+  },
+  {
+   "id": "sec-42",
+   "index": 42,
+   "label": "Growth-mindset replication crisis",
+   "sent_count": 12,
+   "word_count": 161,
+   "word_frac": 0.013969631236442516
+  },
+  {
+   "id": "sec-43",
+   "index": 43,
+   "label": "Classical conditioning of brand attitudes",
+   "sent_count": 9,
+   "word_count": 101,
+   "word_frac": 0.008763557483731019
+  },
+  {
+   "id": "sec-44",
+   "index": 44,
+   "label": "Third-person effect",
+   "sent_count": 8,
+   "word_count": 95,
+   "word_frac": 0.00824295010845987
+  },
+  {
+   "id": "sec-45",
+   "index": 45,
+   "label": "Captology",
+   "sent_count": 10,
+   "word_count": 88,
+   "word_frac": 0.007635574837310195
+  },
+  {
+   "id": "sec-46",
+   "index": 46,
+   "label": "Captains of Consciousness",
+   "sent_count": 7,
+   "word_count": 80,
+   "word_frac": 0.006941431670281995
+  },
+  {
+   "id": "sec-47",
+   "index": 47,
+   "label": "Attention Merchants",
+   "sent_count": 6,
+   "word_count": 81,
+   "word_frac": 0.007028199566160521
+  },
+  {
+   "id": "sec-48",
+   "index": 48,
+   "label": "Stereotype threat",
+   "sent_count": 7,
+   "word_count": 102,
+   "word_frac": 0.008850325379609544
+  },
+  {
+   "id": "sec-49",
+   "index": 49,
+   "label": "Langer photocopier and mindlessness",
+   "sent_count": 11,
+   "word_count": 139,
+   "word_frac": 0.012060737527114968
+  },
+  {
+   "id": "sec-50",
+   "index": 50,
+   "label": "Part 4 — Self-help traditions audit",
+   "sent_count": 1,
+   "word_count": 5,
+   "word_frac": 0.0004338394793926247
+  },
+  {
+   "id": "sec-51",
+   "index": 51,
+   "label": "Ego depletion (original)",
+   "sent_count": 14,
+   "word_count": 129,
+   "word_frac": 0.011193058568329717
+  },
+  {
+   "id": "sec-52",
+   "index": 52,
+   "label": "Multi-lab replication failure",
+   "sent_count": 11,
+   "word_count": 92,
+   "word_frac": 0.007982646420824295
+  },
+  {
+   "id": "sec-53",
+   "index": 53,
+   "label": "Publication bias and ego depletion",
+   "sent_count": 9,
+   "word_count": 113,
+   "word_frac": 0.00980477223427332
+  },
+  {
+   "id": "sec-54",
+   "index": 54,
+   "label": "Affirmation backfire",
+   "sent_count": 12,
+   "word_count": 114,
+   "word_frac": 0.009891540130151843
+  },
+  {
+   "id": "sec-55",
+   "index": 55,
+   "label": "Self-affirmation theory (distinguished)",
+   "sent_count": 11,
+   "word_count": 107,
+   "word_frac": 0.009284164859002169
+  },
+  {
+   "id": "sec-56",
+   "index": 56,
+   "label": "Hay's medical claims",
+   "sent_count": 12,
+   "word_count": 140,
+   "word_frac": 0.012147505422993492
+  },
+  {
+   "id": "sec-57",
+   "index": 57,
+   "label": "NLP foundations and empirical assessment",
+   "sent_count": 18,
+   "word_count": 201,
+   "word_frac": 0.017440347071583515
+  },
+  {
+   "id": "sec-58",
+   "index": 58,
+   "label": "The Secret and New Thought lineage",
+   "sent_count": 9,
+   "word_count": 144,
+   "word_frac": 0.012494577006507593
+  },
+  {
+   "id": "sec-59",
+   "index": 59,
+   "label": "CBT dismantling (Jacobson 1996)",
+   "sent_count": 10,
+   "word_count": 117,
+   "word_frac": 0.010151843817787418
+  },
+  {
+   "id": "sec-60",
+   "index": 60,
+   "label": "Behavioral activation outperforms cognitive therapy",
+   "sent_count": 13,
+   "word_count": 177,
+   "word_frac": 0.015357917570498916
+  },
+  {
+   "id": "sec-61",
+   "index": 61,
+   "label": "Atomic Habits and identity change",
+   "sent_count": 7,
+   "word_count": 119,
+   "word_frac": 0.010325379609544468
+  },
+  {
+   "id": "sec-62",
+   "index": 62,
+   "label": "Part 5 — Voice, language, emotion",
+   "sent_count": 1,
+   "word_count": 5,
+   "word_frac": 0.0004338394793926247
+  },
+  {
+   "id": "sec-63",
+   "index": 63,
+   "label": "Distanced self-talk",
+   "sent_count": 7,
+   "word_count": 99,
+   "word_frac": 0.00859002169197397
+  },
+  {
+   "id": "sec-64",
+   "index": 64,
+   "label": "Batman effect",
+   "sent_count": 10,
+   "word_count": 103,
+   "word_frac": 0.00893709327548807
+  },
+  {
+   "id": "sec-65",
+   "index": 65,
+   "label": "Third-person ERP and fMRI",
+   "sent_count": 9,
+   "word_count": 98,
+   "word_frac": 0.008503253796095445
+  },
+  {
+   "id": "sec-66",
+   "index": 66,
+   "label": "Foreign-language effect",
+   "sent_count": 12,
+   "word_count": 169,
+   "word_frac": 0.014663774403470716
+  },
+  {
+   "id": "sec-67",
+   "index": 67,
+   "label": "Production effect",
+   "sent_count": 7,
+   "word_count": 116,
+   "word_frac": 0.010065075921908894
+  },
+  {
+   "id": "sec-68",
+   "index": 68,
+   "label": "Emotional consolidation",
+   "sent_count": 9,
+   "word_count": 124,
+   "word_frac": 0.010759219088937092
+  },
+  {
+   "id": "sec-69",
+   "index": 69,
+   "label": "Surface vs deep acting (Hochschild)",
+   "sent_count": 7,
+   "word_count": 103,
+   "word_frac": 0.00893709327548807
+  },
+  {
+   "id": "sec-70",
+   "index": 70,
+   "label": "Inner speech (Vygotsky internalization)",
+   "sent_count": 7,
+   "word_count": 129,
+   "word_frac": 0.011193058568329717
+  },
+  {
+   "id": "sec-71",
+   "index": 71,
+   "label": "Inner speech review 2015",
+   "sent_count": 10,
+   "word_count": 85,
+   "word_frac": 0.00737527114967462
+  },
+  {
+   "id": "sec-72",
+   "index": 72,
+   "label": "Compassion-focused therapy (Gilbert)",
+   "sent_count": 8,
+   "word_count": 141,
+   "word_frac": 0.012234273318872018
+  },
+  {
+   "id": "sec-73",
+   "index": 73,
+   "label": "fMRI of self-criticism",
+   "sent_count": 6,
+   "word_count": 98,
+   "word_frac": 0.008503253796095445
+  },
+  {
+   "id": "sec-74",
+   "index": 74,
+   "label": "Social rejection threat",
+   "sent_count": 11,
+   "word_count": 89,
+   "word_frac": 0.00772234273318872
+  },
+  {
+   "id": "sec-75",
+   "index": 75,
+   "label": "Self-compassion construct",
+   "sent_count": 7,
+   "word_count": 114,
+   "word_frac": 0.009891540130151843
+  },
+  {
+   "id": "sec-76",
+   "index": 76,
+   "label": "Part 6 — Relationships, communication, and the closing claim",
+   "sent_count": 1,
+   "word_count": 8,
+   "word_frac": 0.0006941431670281996
+  },
+  {
+   "id": "sec-77",
+   "index": 77,
+   "label": "Gottman Four Horsemen",
+   "sent_count": 13,
+   "word_count": 189,
+   "word_frac": 0.016399132321041215
+  },
+  {
+   "id": "sec-78",
+   "index": 78,
+   "label": "Bids for connection",
+   "sent_count": 16,
+   "word_count": 186,
+   "word_frac": 0.01613882863340564
+  },
+  {
+   "id": "sec-79",
+   "index": 79,
+   "label": "Communication-skills training",
+   "sent_count": 6,
+   "word_count": 116,
+   "word_frac": 0.010065075921908894
+  },
+  {
+   "id": "sec-80",
+   "index": 80,
+   "label": "Coercive control and when the technique doesn't apply",
+   "sent_count": 8,
+   "word_count": 147,
+   "word_frac": 0.012754880694143166
+  },
+  {
+   "id": "sec-81",
+   "index": 81,
+   "label": "Marlatt relapse prevention",
+   "sent_count": 8,
+   "word_count": 124,
+   "word_frac": 0.010759219088937092
+  },
+  {
+   "id": "sec-82",
+   "index": 82,
+   "label": "AA and twelve-step effectiveness",
+   "sent_count": 8,
+   "word_count": 131,
+   "word_frac": 0.011366594360086768
+  },
+  {
+   "id": "sec-83",
+   "index": 83,
+   "label": "Trauma and the technique's limits",
+   "sent_count": 11,
+   "word_count": 137,
+   "word_frac": 0.011887201735357917
+  },
+  {
+   "id": "sec-84",
+   "index": 84,
+   "label": "Akrasia and weakness of will",
+   "sent_count": 9,
+   "word_count": 114,
+   "word_frac": 0.009891540130151843
+  },
+  {
+   "id": "sec-85",
+   "index": 85,
+   "label": "Part 7 — Classical traditions of self-formation",
+   "sent_count": 1,
+   "word_count": 6,
+   "word_frac": 0.0005206073752711496
+  },
+  {
+   "id": "sec-86",
+   "index": 86,
+   "label": "Aristotelian habituation",
+   "sent_count": 8,
+   "word_count": 102,
+   "word_frac": 0.008850325379609544
+  },
+  {
+   "id": "sec-87",
+   "index": 87,
+   "label": "Stoic prokopton and prosoche",
+   "sent_count": 13,
+   "word_count": 128,
+   "word_frac": 0.011106290672451193
+  },
+  {
+   "id": "sec-88",
+   "index": 88,
+   "label": "Buddhist bhavana and lojong",
+   "sent_count": 9,
+   "word_count": 121,
+   "word_frac": 0.010498915401301519
+  },
+  {
+   "id": "sec-89",
+   "index": 89,
+   "label": "Jewish mussar",
+   "sent_count": 8,
+   "word_count": 106,
+   "word_frac": 0.009197396963123645
+  },
+  {
+   "id": "sec-90",
+   "index": 90,
+   "label": "Confucian self-cultivation",
+   "sent_count": 6,
+   "word_count": 97,
+   "word_frac": 0.00841648590021692
+  },
+  {
+   "id": "sec-91",
+   "index": 91,
+   "label": "Christian devotional practice",
+   "sent_count": 10,
+   "word_count": 112,
+   "word_frac": 0.009718004338394794
+  },
+  {
+   "id": "sec-92",
+   "index": 92,
+   "label": "Frankfurt hierarchy of desires",
+   "sent_count": 7,
+   "word_count": 117,
+   "word_frac": 0.010151843817787418
+  },
+  {
+   "id": "sec-93",
+   "index": 93,
+   "label": "Part 8 — The book's own working metaphors",
+   "sent_count": 3,
+   "word_count": 31,
+   "word_frac": 0.002689804772234273
+  },
+  {
+   "id": "sec-94",
+   "index": 94,
+   "label": "Frequency counter",
+   "sent_count": 8,
+   "word_count": 120,
+   "word_frac": 0.010412147505422993
+  },
+  {
+   "id": "sec-95",
+   "index": 95,
+   "label": "Self-tag",
+   "sent_count": 7,
+   "word_count": 87,
+   "word_frac": 0.00754880694143167
+  },
+  {
+   "id": "sec-96",
+   "index": 96,
+   "label": "Routing",
+   "sent_count": 8,
+   "word_count": 127,
+   "word_frac": 0.011019522776572668
+  },
+  {
+   "id": "sec-97",
+   "index": 97,
+   "label": "ARISE form",
+   "sent_count": 11,
+   "word_count": 146,
+   "word_frac": 0.012668112798264642
+  },
+  {
+   "id": "sec-98",
+   "index": 98,
+   "label": "Action target, not mood target",
+   "sent_count": 7,
+   "word_count": 98,
+   "word_frac": 0.008503253796095445
+  },
+  {
+   "id": "sec-99",
+   "index": 99,
+   "label": "The R clause",
+   "sent_count": 7,
+   "word_count": 99,
+   "word_frac": 0.00859002169197397
+  },
+  {
+   "id": "sec-100",
+   "index": 100,
+   "label": "The half-second",
+   "sent_count": 7,
+   "word_count": 99,
+   "word_frac": 0.00859002169197397
+  },
+  {
+   "id": "sec-101",
+   "index": 101,
+   "label": "The protest is the routing succeeding",
+   "sent_count": 8,
+   "word_count": 124,
+   "word_frac": 0.010759219088937092
+  },
+  {
+   "id": "sec-102",
+   "index": 102,
+   "label": "The voice does not fall silent",
+   "sent_count": 8,
+   "word_count": 95,
+   "word_frac": 0.00824295010845987
+  },
+  {
+   "id": "sec-103",
+   "index": 103,
+   "label": "The technique as consent",
+   "sent_count": 8,
+   "word_count": 100,
+   "word_frac": 0.008676789587852495
+  }
+ ]
+}

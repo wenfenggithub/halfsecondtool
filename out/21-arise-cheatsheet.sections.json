@@ -1,0 +1,127 @@
+{
+ "stem": "21-arise-cheatsheet",
+ "total_words": 2347,
+ "sents_per_section": 20,
+ "sections": [
+  {
+   "id": "sec-1",
+   "index": 1,
+   "label": "The ARISE cheatsheet",
+   "sent_count": 11,
+   "word_count": 130,
+   "word_frac": 0.055389859394972304
+  },
+  {
+   "id": "sec-2",
+   "index": 2,
+   "label": "Identity — the I am",
+   "sent_count": 20,
+   "word_count": 178,
+   "word_frac": 0.07584149978696209
+  },
+  {
+   "id": "sec-3",
+   "index": 3,
+   "label": "Weak I am someone who tries…",
+   "sent_count": 2,
+   "word_count": 17,
+   "word_frac": 0.007243289305496378
+  },
+  {
+   "id": "sec-4",
+   "index": 4,
+   "label": "Situation — the named context",
+   "sent_count": 18,
+   "word_count": 198,
+   "word_frac": 0.08436301661695782
+  },
+  {
+   "id": "sec-5",
+   "index": 5,
+   "label": "Action — the first reaction",
+   "sent_count": 20,
+   "word_count": 137,
+   "word_frac": 0.05837239028547082
+  },
+  {
+   "id": "sec-6",
+   "index": 6,
+   "label": "Strong I do nothing for one…",
+   "sent_count": 3,
+   "word_count": 19,
+   "word_frac": 0.008095440988495952
+  },
+  {
+   "id": "sec-7",
+   "index": 7,
+   "label": "Reason — the because-clause",
+   "sent_count": 20,
+   "word_count": 175,
+   "word_frac": 0.07456327226246272
+  },
+  {
+   "id": "sec-8",
+   "index": 8,
+   "label": "Emotion — the saying and the spelling",
+   "sent_count": 20,
+   "word_count": 183,
+   "word_frac": 0.07797187899446101
+  },
+  {
+   "id": "sec-9",
+   "index": 9,
+   "label": "Pick the form deliberately",
+   "sent_count": 20,
+   "word_count": 281,
+   "word_frac": 0.11972731146144014
+  },
+  {
+   "id": "sec-10",
+   "index": 10,
+   "label": "The whole formula",
+   "sent_count": 20,
+   "word_count": 171,
+   "word_frac": 0.07285896889646357
+  },
+  {
+   "id": "sec-11",
+   "index": 11,
+   "label": "How long",
+   "sent_count": 11,
+   "word_count": 102,
+   "word_frac": 0.04345973583297827
+  },
+  {
+   "id": "sec-12",
+   "index": 12,
+   "label": "Indispensable components and optional ones",
+   "sent_count": 20,
+   "word_count": 295,
+   "word_frac": 0.12569237324243715
+  },
+  {
+   "id": "sec-13",
+   "index": 13,
+   "label": "When to expand",
+   "sent_count": 18,
+   "word_count": 296,
+   "word_frac": 0.12611844908393693
+  },
+  {
+   "id": "sec-14",
+   "index": 14,
+   "label": "When the technique does not apply",
+   "sent_count": 15,
+   "word_count": 127,
+   "word_frac": 0.054111631870472944
+  },
+  {
+   "id": "sec-15",
+   "index": 15,
+   "label": "See also",
+   "sent_count": 4,
+   "word_count": 38,
+   "word_frac": 0.016190881976991905
+  }
+ ]
+}
