@@ -235,13 +235,28 @@ def process_chapter(stem, accent, retranslate, do_translate, dry_run):
         frac_bounds.append(acc * dur)
 
     # 先为每段(sec-2..)求锚点匹配结果
-    anchors = [None] * n     # anchors[idx] = (score, t, i, mtext) 或 None
+    # 理智门:中分锚点(可能是重复短语/结构标题的假命中)只有当其时间落在
+    # 词数比例估算的容差窗口内才「可信」。逐字全命中(≥HI_SCORE)通常可信,
+    # 但【单词/极短标题】(如 "Reason" "Emotion" "ARISE")在旁白里遍地都是,
+    # 即便 score=1.0 也是假命中 —— 故高分免检仅对「足够长的短语」生效,
+    # 短标签一律要过距离门。不可信锚点【不】推进搜索指针。
+    HI_SCORE = 0.90                 # 视为逐字命中
+    LONG_LABEL = 4                  # 词数≥此值才允许高分免距离检
+    TOL = max(90.0, 0.15 * dur)     # 锚点与词数估算允许的最大偏差(秒)
+    anchors = [None] * n     # anchors[idx] = (score, t, i, mtext, trusted)
     frm = 0
     for idx in range(1, n):
         label = clean_label(secs[idx]["label"].strip())
         sc, t, i, mtext = find_anchor(stream, toks, label, frm)
-        anchors[idx] = (sc, t, i, mtext)
-        if t is not None and sc >= 0.45:     # 命中够好才推进搜索指针
+        trusted = False
+        if t is not None and sc >= 0.45:
+            near = abs(t - frac_bounds[idx]) <= TOL
+            long_label = len(norm(label)) >= LONG_LABEL
+            # 短标题(单词/极短)在旁白里遍地都是,无论分数多高都不可信,一律插值。
+            # 仅长短语可作定位支柱:时间接近估算、或逐字高分命中。
+            trusted = long_label and (near or sc >= HI_SCORE)
+        anchors[idx] = (sc, t, i, mtext, trusted)
+        if trusted:                          # 仅可信锚点推进搜索指针
             frm = i + 1
 
     # 判定"无旁白"起点 narrated:从末尾往前,连续满足"无旁白"的段
@@ -249,10 +264,11 @@ def process_chapter(stem, accent, retranslate, do_translate, dry_run):
         label = secs[idx]["label"].strip().lower()
         if label.startswith("further reading"):
             return True
-        sc, t, i, mtext = anchors[idx]
-        # 锚点确实落在旁白物理结束之后(留 1s 余量)→ 该段无对应旁白
-        if t is None:
-            return False       # 匹配不到不代表无旁白(可能只是转写差异)
+        sc, t, i, mtext, trusted = anchors[idx]
+        # 只有【可信】锚点落在旁白物理结束之后,才算该段无对应旁白。
+        # 不可信锚点(假命中)不能作为「无旁白」的依据。
+        if t is None or not trusted:
+            return False
         return t > last_end - 1.0
 
     narrated = n
@@ -262,25 +278,48 @@ def process_chapter(stem, accent, retranslate, do_translate, dry_run):
         else:
             break
 
-    # 组装 narrated 段的起点:优先用高分锚点(吸附静音),否则用词数估算兜底
+    # 组装 narrated 段的起点。
+    # 可信锚点直接用(吸附静音);不可信/未命中的段,在其【前后最近的可信锚点】
+    # 之间按各段词数比例插值分布 —— 而非用可能被长段污染的全局词数估算。
+    # 这样即便中间连续几段都没锚点(如结构小标题不朗读),也能被两侧锚点夹住、
+    # 均匀落位,不会挤成 0.5s 碎片。
+    trust_t = [0.0] + [None] * (narrated - 1)   # 各段可信起点(index 对齐 sec)
+    for idx in range(1, narrated):
+        sc, t, i, mtext, trusted = anchors[idx]
+        if trusted:
+            trust_t[idx] = snap(t, sils)
+
+    # 词数累计(用于两锚点间按比例插值)
+    wc = [max(1, secs[k].get("word_count", 1)) for k in range(narrated)]
+
     starts = [0.0]
     scores = [1.0]
     matched = ["(章节开头)"]
     for idx in range(1, narrated):
-        sc, t, i, mtext = anchors[idx]
-        if t is not None and sc >= 0.45:
-            starts.append(snap(t, sils))
-            scores.append(sc)
-            matched.append(mtext)
-        else:
-            # 低分/未命中 → 词数比例估算 + 静音吸附兜底
-            est = frac_bounds[idx]
-            starts.append(snap(est, sils))
-            scores.append(sc if t is not None else 0.0)
-            matched.append(f"(估算兜底 @ {est:.0f}s)")
-            rep["notes"].append(
-                f"{secs[idx]['id']}「{secs[idx]['label'][:26]}」低分兜底"
-                f"(score={sc:.2f}) → 用词数估算 {est:.0f}s")
+        if trust_t[idx] is not None:
+            starts.append(trust_t[idx])
+            scores.append(anchors[idx][0])
+            matched.append(anchors[idx][3])
+            continue
+        # 找左右最近的可信锚点(左含起点 0,右含末尾 dur)
+        lo = idx - 1
+        while lo > 0 and trust_t[lo] is None:
+            lo -= 1
+        hi = idx + 1
+        while hi < narrated and trust_t[hi] is None:
+            hi += 1
+        left_t = trust_t[lo] if trust_t[lo] is not None else 0.0
+        right_t = trust_t[hi] if (hi < narrated and trust_t[hi] is not None) else dur
+        # 在 [lo, hi) 段区间按词数比例分摊
+        span_wc = sum(wc[lo:hi]) or 1
+        frac = sum(wc[lo:idx]) / span_wc
+        est = left_t + (right_t - left_t) * frac
+        starts.append(snap(est, sils))
+        scores.append(anchors[idx][0] if anchors[idx][1] is not None else 0.0)
+        matched.append(f"(插值 @ {est:.0f}s, 夹于 sec-{lo+1}~sec-{hi if hi<narrated else n})")
+        rep["notes"].append(
+            f"{secs[idx]['id']}「{secs[idx]['label'][:26]}」无可信锚点"
+            f"(score={anchors[idx][0]:.2f}) → 锚点间插值 {est:.0f}s")
     for idx in range(narrated, n):
         rep["notes"].append(
             f"{secs[idx]['id']}「{secs[idx]['label'][:26]}」判为无旁白(尾部)")
